@@ -1,0 +1,250 @@
+:root {
+  --bg-color: #e8f0fe;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --btn-bg: #3b82f6;          /* Bright blue buttons */
+  --btn-hover: #2563eb;       /* Darker blue on hover */
+  --correct: #16a34a;         /* Vibrant green for correct */
+  --wrong: #dc2626;           /* Bright red for wrong */
+  --border-color: #cbd5e1;    /* Soft border color */
+  --shadow-color: rgba(59, 130, 246, 0.3); /* Blue shadow */
+}
+
+body.dark {
+  --bg-color: #181a1b;
+  --text-color: #eee;
+  --card-bg: #22272e;
+  --btn-bg: #2563eb;
+  --btn-hover: #3b82f6;
+  --correct: #22c55e;
+  --wrong: #ef4444;
+  --border-color: #475569;
+  --shadow-color: rgba(59, 130, 246, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 20px;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  background: var(--card-bg);
+  padding: 40px 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+h1, h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--btn-bg);
+}
+
+#nav {
+  text-align: center;
+  margin: 25px 0;
+}
+
+#nav button {
+  margin: 0 8px;
+  padding: 12px 22px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 30px;
+  border: none;
+  background-color: var(--btn-bg);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#nav button:hover {
+  background-color: var(--btn-hover);
+  transform: scale(1.05);
+}
+
+#progress-bar {
+  height: 10px;
+  background: var(--border-color);
+  margin-bottom: 30px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7);
+}
+
+#progress {
+  height: 100%;
+  background: var(--btn-bg);
+  width: 0%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+#question {
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+#options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.option-btn {
+  padding: 14px 18px;
+  background-color: #f3f4f6;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.option-btn:hover {
+  background-color: var(--btn-bg);
+  color: white;
+  border-color: var(--btn-bg);
+  box-shadow: 0 6px 15px var(--shadow-color);
+}
+
+.option-btn.correct {
+  background-color: var(--correct);
+  border-color: var(--correct);
+  color: white;
+  box-shadow: 0 6px 15px rgba(22, 163, 74, 0.7);
+}
+
+.option-btn.wrong {
+  background-color: var(--wrong);
+  border-color: var(--wrong);
+  color: white;
+  box-shadow: 0 6px 15px rgba(220, 38, 38, 0.7);
+}
+
+#status {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--btn-bg);
+}
+
+#next-btn {
+  margin-top: 30px;
+  padding: 14px 30px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 30px;
+  border: none;
+  background-color: var(--btn-bg);
+  color: white;
+  box-shadow: 0 5px 20px rgba(59, 130, 246, 0.6);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#next-btn:hover:not(:disabled) {
+  background-color: var(--btn-hover);
+  transform: scale(1.1);
+}
+
+#next-btn:disabled {
+  cursor: not-allowed;
+  background-color: #a5b4fc;
+  box-shadow: none;
+}
+
+.hidden {
+  display: none;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  font-size: 14px;
+  user-select: none;
+  color: var(--btn-bg);
+}
+
+.theme-toggle input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: var(--btn-bg);
+  outline: none;
+  box-shadow: 0 0 8px var(--shadow-color);
+}
+
+.question-block {
+  margin-bottom: 25px;
+  border-top: 2px solid var(--border-color);
+  padding-top: 18px;
+}
+
+form button {
+  margin-right: 12px;
+  margin-top: 15px;
+  padding: 12px 22px;
+  font-weight: 700;
+  border-radius: 30px;
+  border: none;
+  background-color: var(--btn-bg);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(59, 130, 246, 0.5);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover {
+  background-color: var(--btn-hover);
+  transform: scale(1.05);
+}
+
+/* Responsive tweak */
+@media (max-width: 500px) {
+  .container {
+    padding: 25px 20px;
+  }
+  #nav button, form button, #next-btn {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+  #question {
+    font-size: 1.1rem;
+  }
+}
+
+
+

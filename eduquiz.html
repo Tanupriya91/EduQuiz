@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduQuiz</title>
+  <link rel="stylesheet" href="edustyle.css" />
+</head>
+<body>
+  <div class="theme-toggle">
+    <label>
+      <input type="checkbox" id="theme-switch" />
+      🌙 Dark Mode
+    </label>
+  </div>
+
+  <div class="container">
+    <h1>EduQuiz</h1>
+
+    <!-- Navigation -->
+    <div id="nav">
+      <button onclick="showSection('quiz')">🧠 Take Quiz</button>
+      <button onclick="showSection('create')">✍️ Create Quiz</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"><div id="progress"></div></div>
+
+    <!-- Quiz Box -->
+    <div id="quiz-box">
+      <div id="question"></div>
+      <div id="options"></div>
+      <div id="status">
+        <span id="timer">Time: 15</span>
+        <span id="score">Score: 0</span>
+      </div>
+      <button id="next-btn">Next</button>
+    </div>
+
+    <!-- Result Box -->
+    <div id="result-box" class="hidden">
+      <h2>Your Score: <span id="final-score"></span></h2>
+      <p>High Score: <span id="high-score"></span></p>
+      <button onclick="location.reload()">🔁 Restart Quiz</button>
+    </div>
+
+    <!-- Create Quiz Box -->
+    <div id="create-box" class="hidden">
+      <h2>Create Your Own Quiz</h2>
+      <form id="quiz-form">
+        <input type="text" id="quiz-title" placeholder="Quiz Title" required />
+
+        <div id="question-container"></div>
+
+        <button type="button" onclick="addQuestion()">➕ Add Question</button>
+        <button type="submit">✅ Save Quiz</button>
+        <button type="button" onclick="startCustomQuiz()">▶️ Start Custom Quiz</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="correct-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_4d0d5c9a1e.mp3"></audio>
+  <audio id="wrong-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_f35b8f9d34.mp3"></audio>
+
+  <script src="eduscript.js"></script>
+</body>
+</html>
+
+
